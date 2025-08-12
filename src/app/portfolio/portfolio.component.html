@@ -1,0 +1,44 @@
+<p>portfolio works!</p>
+<div class="container mt-4">
+  <h2>Portfolio Dashboard</h2>
+
+  <div *ngIf="isLoading">Loading portfolios...</div>
+
+  <table *ngIf="!isLoading && portfolios.length" class="table table-bordered table-striped">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Type</th>
+        <th>Currency</th>
+        <th>Benchmark</th>
+        <th>Exchange</th>
+        <th>Initial Investment</th>
+        <th>Current Value</th>
+        <th>Frequency</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let portfolio of portfolios">
+        <td>{{ portfolio.name }}</td>
+        <td>{{ portfolio.type }}</td>
+        <td>{{ portfolio.currency }}</td>
+        <td>{{ portfolio.benchmark }}</td>
+        <td>{{ portfolio.exchange }}</td>
+        <td>{{ portfolio.initialInvestment | currency: portfolio.currency }}</td>
+        <td>{{ portfolio.currentValue | currency: portfolio.currency }}</td>
+        <td>{{ portfolio.rebalancingFrequency }}</td>
+        <td>{{ portfolio.status }}</td>
+        <td>
+          <button class="btn btn-sm btn-primary">Edit</button>
+          <button class="btn btn-sm btn-danger" (click)="deletePortfolio(portfolio.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="!isLoading && portfolios.length === 0">
+    No portfolios found.
+  </div>
+</div>
